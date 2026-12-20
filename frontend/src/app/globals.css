@@ -1,0 +1,69 @@
+@import "tailwindcss";
+
+/* ─── Charte « Soft luxe » ─────────────────────────────────────────────────
+   Fond ivoire rosé, texte prune, rose #c7456c pour l'accent et les actions,
+   rose clair #f9a8c9 en touches légères. */
+@theme {
+  --color-ivory: #fbf6f3;
+  --color-sand: #f3e9e4;
+  --color-plum: #3b1f2b;
+  --color-plum-soft: #6e5361;
+  --color-rose: #c7456c;
+  --color-rose-dark: #a8355a;
+  --color-blush: #f9a8c9;
+  --color-blush-light: #fdeef4;
+  --color-line: #ead9d3;
+
+  --font-sans: var(--font-cairo), system-ui, sans-serif;
+  --font-display: var(--font-somar), var(--font-cairo), serif;
+
+  --radius-card: 1.25rem;
+  --shadow-soft: 0 8px 30px rgb(59 31 43 / 0.08);
+}
+
+html {
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background: var(--color-ivory);
+  color: var(--color-plum);
+  font-family: var(--font-sans);
+}
+
+/* Boutons et champs réutilisés partout */
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm font-bold transition active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50;
+}
+@utility btn-primary {
+  @apply btn bg-rose text-white shadow-[0_6px_20px_rgb(199_69_108/0.3)] hover:bg-rose-dark;
+}
+@utility btn-outline {
+  @apply btn border border-plum/15 bg-white text-plum hover:border-rose hover:text-rose;
+}
+@utility btn-ghost {
+  @apply btn px-3 py-2 text-plum-soft hover:text-rose;
+}
+@utility field {
+  @apply w-full rounded-xl border border-line bg-white px-4 py-3 text-base text-plum outline-none transition placeholder:text-plum-soft/50 focus:border-rose focus:ring-2 focus:ring-blush/40;
+}
+@utility label {
+  @apply mb-1.5 block text-sm font-semibold text-plum;
+}
+@utility card {
+  @apply rounded-[var(--radius-card)] bg-white shadow-[var(--shadow-soft)];
+}
+@utility chip {
+  @apply inline-flex min-w-11 items-center justify-center rounded-full border border-line bg-white px-3 py-2 text-sm font-bold transition;
+}
+@utility chip-active {
+  @apply border-rose bg-rose text-white;
+}
+
+/* Pas de barre de défilement visible pour les galeries glissantes */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}

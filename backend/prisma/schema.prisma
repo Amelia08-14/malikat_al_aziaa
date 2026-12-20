@@ -1,0 +1,341 @@
+// ─── Malikat Al Azya V2 — schéma de base de données ─────────────────────────
+// MySQL 8. Montants en AED, TVA 5 % incluse dans les prix.
+// Textes visibles par la cliente : toujours en double (…Ar / …En).
+
+generator client {
+  provider            = "prisma-client"
+  output              = "../src/generated/prisma"
+  moduleFormat        = "esm"
+  importFileExtension = "js"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+// ─── Back-office ────────────────────────────────────────────────────────────
+
+model AdminUser {
+  id           Int       @id @default(autoincrement())
+  email        String    @unique
+  name         String
+  passwordHash String
+  isActive     Boolean   @default(true)
+  lastLoginAt  DateTime?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+}
+
+// Paramètres modifiables depuis l'admin (WhatsApp, TRN, textes, etc.)
+model Setting {
+  key       String   @id @db.VarChar(100)
+  value     Json
+  updatedAt DateTime @updatedAt
+}
+
+// ─── Catalogue ──────────────────────────────────────────────────────────────
+
+model Category {
+  id        Int       @id @default(autoincrement())
+  slug      String    @unique
+  nameAr    String
+  nameEn    String
+  sortOrder Int       @default(0)
+  isActive  Boolean   @default(true)
+  products  Product[]
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+}
+
+enum SizeMethod {
+  // Taille de base selon la hauteur, puis ajustement selon l'écart au poids
+  // standard (poids − (hauteur − 100)). C'est la logique Excel classique.
+  HEIGHT_WEIGHT
+  // Seuil de poids selon la tranche de hauteur (cas du 1010).
+  WEIGHT_THRESHOLD
+}
+
+// Tableau de tailles réutilisable : la logique Excel, éditable dans l'admin.
+// Les règles sont en JSON (validées côté API). Une borne `null` = « au-delà ».
+//   heightRanges   : [{ maxHeight: 157, size: "M" }, …]
+//   upwardRules    : [{ maxDeviation: 9, steps: 0 }, …, { maxDeviation: null, steps: 7 }]
+//   downwardRules  : idem, pour un poids inférieur au poids standard
+//   weightThresholds (WEIGHT_THRESHOLD) :
+//     { below: "S", atOrAbove: "XL", ranges: [{ maxHeight: 150, threshold: 59 }, …] }
+model SizeChart {
+  id               Int        @id @default(autoincrement())
+  code             String     @unique
+  name             String
+  method           SizeMethod @default(HEIGHT_WEIGHT)
+  heightRanges     Json?
+  upwardRules      Json?
+  downwardRules    Json?
+  weightThresholds Json?
+  notes            String?    @db.Text
+  products         Product[]
+  createdAt        DateTime   @default(now())
+  updatedAt        DateTime   @updatedAt
+}
+
+enum ProductStatus {
+  DRAFT
+  ACTIVE
+  ARCHIVED
+}
+
+model Product {
+  id              Int              @id @default(autoincrement())
+  slug            String           @unique
+  code            String           @unique // référence fournisseur : 781, 754-1…
+  nameAr          String
+  nameEn          String
+  descriptionAr   String?          @db.Text
+  descriptionEn   String?          @db.Text
+  noteAr          String?          @db.Text // ex. « 32/34 = S/M • 36/38 = L/XL »
+  noteEn          String?          @db.Text
+  price           Decimal          @db.Decimal(10, 2)
+  compareAtPrice  Decimal?         @db.Decimal(10, 2) // prix barré
+  status          ProductStatus    @default(DRAFT)
+  isFeatured      Boolean          @default(false)
+  // Colonnes du tableau de mesures : [{ key: "waist", labelAr: "الخصر", labelEn: "Waist (cm)" }]
+  measurementDefs Json
+  categoryId      Int
+  category        Category         @relation(fields: [categoryId], references: [id])
+  sizeChartId     Int?
+  sizeChart       SizeChart?       @relation(fields: [sizeChartId], references: [id], onDelete: SetNull)
+  images          ProductImage[]
+  variants        ProductVariant[]
+  createdAt       DateTime         @default(now())
+  updatedAt       DateTime         @updatedAt
+
+  @@index([status, categoryId])
+}
+
+// Une photo = un nom de fichier de base ; Nginx sert les déclinaisons WebP
+// (/uploads/products/<path>-{400,800,1600}.webp) générées par sharp.
+model ProductImage {
+  id        Int      @id @default(autoincrement())
+  productId Int
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  path      String
+  altAr     String?
+  altEn     String?
+  width     Int?
+  height    Int?
+  sortOrder Int      @default(0)
+  createdAt DateTime @default(now())
+
+  @@index([productId, sortOrder])
+}
+
+// Une ligne par taille : stock, SKU et mesures de cette taille.
+model ProductVariant {
+  id           Int         @id @default(autoincrement())
+  productId    Int
+  product      Product     @relation(fields: [productId], references: [id], onDelete: Cascade)
+  size         String      @db.VarChar(8) // XS … 6XL
+  sizeNumber   String?     @db.VarChar(16) // libellé chiffré : 34, « 32 / 34 »
+  label        String?     @db.VarChar(16) // libellé affiché si différent : « S / M »
+  sku          String      @unique
+  stock        Int         @default(0)
+  measurements Json? // { waist: 26, hips: 37, thighs: 24 }
+  sortOrder    Int         @default(0)
+  isActive     Boolean     @default(true)
+  orderItems   OrderItem[]
+  createdAt    DateTime    @default(now())
+  updatedAt    DateTime    @updatedAt
+
+  @@unique([productId, size])
+}
+
+// ─── Clientes ───────────────────────────────────────────────────────────────
+
+model Customer {
+  id           Int                  @id @default(autoincrement())
+  email        String               @unique
+  phone        String?              @db.VarChar(20) // format E.164 : +9715…
+  firstName    String?
+  lastName     String?
+  passwordHash String?
+  locale       String               @default("ar") @db.VarChar(5)
+  fitProfile   FitProfile?
+  addresses    Address[]
+  orders       Order[]
+  resetTokens  PasswordResetToken[]
+  createdAt    DateTime             @default(now())
+  updatedAt    DateTime             @updatedAt
+}
+
+// Taille et poids mémorisés pour la popup « اعرفي مقاسج »
+model FitProfile {
+  id         Int      @id @default(autoincrement())
+  customerId Int      @unique
+  customer   Customer @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  heightCm   Int
+  weightKg   Int
+  updatedAt  DateTime @updatedAt
+}
+
+model PasswordResetToken {
+  id         Int       @id @default(autoincrement())
+  customerId Int
+  customer   Customer  @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  tokenHash  String    @unique
+  expiresAt  DateTime
+  usedAt     DateTime?
+  createdAt  DateTime  @default(now())
+}
+
+// Pas de code postal aux Émirats : émirat + quartier + repère.
+model Address {
+  id             Int          @id @default(autoincrement())
+  customerId     Int
+  customer       Customer     @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  fullName       String
+  phone          String       @db.VarChar(20)
+  shippingZoneId Int
+  shippingZone   ShippingZone @relation(fields: [shippingZoneId], references: [id])
+  area           String // quartier
+  street         String?
+  building       String?
+  apartment      String?
+  landmark       String? // repère
+  isDefault      Boolean      @default(false)
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+}
+
+// ─── Livraison & promos ─────────────────────────────────────────────────────
+
+// Les 7 émirats
+model ShippingZone {
+  id         Int       @id @default(autoincrement())
+  code       String    @unique @db.VarChar(8) // DXB, AUH, SHJ, AJM, UAQ, RAK, FUJ
+  nameAr     String
+  nameEn     String
+  fee        Decimal   @db.Decimal(10, 2)
+  freeAbove  Decimal?  @db.Decimal(10, 2) // livraison offerte au-delà de ce montant
+  etaDaysMin Int       @default(1)
+  etaDaysMax Int       @default(3)
+  isActive   Boolean   @default(true)
+  sortOrder  Int       @default(0)
+  addresses  Address[]
+  orders     Order[]
+}
+
+enum PromoType {
+  PERCENT
+  FIXED
+}
+
+model PromoCode {
+  id          Int       @id @default(autoincrement())
+  code        String    @unique
+  type        PromoType
+  value       Decimal   @db.Decimal(10, 2)
+  minSubtotal Decimal?  @db.Decimal(10, 2)
+  maxUses     Int?
+  usedCount   Int       @default(0)
+  startsAt    DateTime?
+  endsAt      DateTime?
+  isActive    Boolean   @default(true)
+  orders      Order[]
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+}
+
+// ─── Commandes & paiements ──────────────────────────────────────────────────
+
+enum OrderStatus {
+  NEW // créée, paiement pas encore confirmé
+  PAID
+  PREPARING
+  SHIPPED
+  DELIVERED
+  CANCELLED
+  REFUNDED
+}
+
+// Les coordonnées et l'adresse sont recopiées dans la commande : elle reste
+// juste même si la cliente modifie son compte ensuite (ou commande en invitée).
+model Order {
+  id             Int           @id @default(autoincrement())
+  number         String        @unique // MAA-2026-00001
+  status         OrderStatus   @default(NEW)
+  locale         String        @default("ar") @db.VarChar(5)
+  customerId     Int?
+  customer       Customer?     @relation(fields: [customerId], references: [id], onDelete: SetNull)
+  email          String
+  phone          String        @db.VarChar(20)
+  fullName       String
+  shippingZoneId Int?
+  shippingZone   ShippingZone? @relation(fields: [shippingZoneId], references: [id], onDelete: SetNull)
+  emirate        String // nom de l'émirat au moment de la commande
+  area           String
+  street         String?
+  building       String?
+  apartment      String?
+  landmark       String?
+  customerNote   String?       @db.Text
+  adminNote      String?       @db.Text
+  currency       String        @default("AED") @db.VarChar(3)
+  subtotal       Decimal       @db.Decimal(10, 2)
+  discount       Decimal       @default(0) @db.Decimal(10, 2)
+  shippingFee    Decimal       @default(0) @db.Decimal(10, 2)
+  total          Decimal       @db.Decimal(10, 2)
+  vatAmount      Decimal       @default(0) @db.Decimal(10, 2) // part de TVA incluse dans le total
+  promoCodeId    Int?
+  promoCode      PromoCode?    @relation(fields: [promoCodeId], references: [id], onDelete: SetNull)
+  trackingNumber String?
+  paidAt         DateTime?
+  shippedAt      DateTime?
+  deliveredAt    DateTime?
+  cancelledAt    DateTime?
+  items          OrderItem[]
+  payments       Payment[]
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+
+  @@index([status, createdAt])
+  @@index([phone])
+}
+
+model OrderItem {
+  id          Int             @id @default(autoincrement())
+  orderId     Int
+  order       Order           @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  variantId   Int?
+  variant     ProductVariant? @relation(fields: [variantId], references: [id], onDelete: SetNull)
+  productCode String
+  nameAr      String
+  nameEn      String
+  size        String          @db.VarChar(8)
+  sku         String
+  unitPrice   Decimal         @db.Decimal(10, 2)
+  quantity    Int
+  lineTotal   Decimal         @db.Decimal(10, 2)
+}
+
+enum PaymentStatus {
+  PENDING
+  SUCCEEDED
+  FAILED
+  REFUNDED
+  PARTIALLY_REFUNDED
+}
+
+model Payment {
+  id                      Int           @id @default(autoincrement())
+  orderId                 Int
+  order                   Order         @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  provider                String        @default("stripe") @db.VarChar(20) // stripe | mock (tests sans Stripe)
+  stripeCheckoutSessionId String?       @unique
+  stripePaymentIntentId   String?       @unique
+  stripeChargeId          String?
+  status                  PaymentStatus @default(PENDING)
+  amount                  Decimal       @db.Decimal(10, 2)
+  refundedAmount          Decimal       @default(0) @db.Decimal(10, 2)
+  currency                String        @default("AED") @db.VarChar(3)
+  createdAt               DateTime      @default(now())
+  updatedAt               DateTime      @updatedAt
+}

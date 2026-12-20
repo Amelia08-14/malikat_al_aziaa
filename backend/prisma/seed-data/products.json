@@ -1,0 +1,1516 @@
+[
+  {
+    "code": "781",
+    "nameAr": "مشد 781",
+    "category": "مشد",
+    "sizeChartCode": "MAIN",
+    "noteAr": null,
+    "measurementDefs": [
+      {
+        "key": "waist",
+        "labelAr": "الخصر",
+        "labelEn": "Waist(CM)"
+      },
+      {
+        "key": "hips",
+        "labelAr": "الورك",
+        "labelEn": "Hips(CM)"
+      },
+      {
+        "key": "thighs",
+        "labelAr": "الفخذ",
+        "labelEn": "Thighs(CM)"
+      }
+    ],
+    "variants": [
+      {
+        "size": "S",
+        "sizeNumber": "32",
+        "label": null,
+        "measurements": {
+          "waist": 24,
+          "hips": 35,
+          "thighs": 22
+        },
+        "sortOrder": 0
+      },
+      {
+        "size": "M",
+        "sizeNumber": "34",
+        "label": null,
+        "measurements": {
+          "waist": 26,
+          "hips": 37,
+          "thighs": 24
+        },
+        "sortOrder": 1
+      },
+      {
+        "size": "L",
+        "sizeNumber": "36",
+        "label": null,
+        "measurements": {
+          "waist": 28,
+          "hips": 37,
+          "thighs": 26
+        },
+        "sortOrder": 2
+      },
+      {
+        "size": "XL",
+        "sizeNumber": "38",
+        "label": null,
+        "measurements": {
+          "waist": 30,
+          "hips": 38,
+          "thighs": 28
+        },
+        "sortOrder": 3
+      },
+      {
+        "size": "2XL",
+        "sizeNumber": "40",
+        "label": null,
+        "measurements": {
+          "waist": 32,
+          "hips": 39,
+          "thighs": 30
+        },
+        "sortOrder": 4
+      },
+      {
+        "size": "3XL",
+        "sizeNumber": "42",
+        "label": null,
+        "measurements": {
+          "waist": 34,
+          "hips": 40,
+          "thighs": 32
+        },
+        "sortOrder": 5
+      },
+      {
+        "size": "4XL",
+        "sizeNumber": "44",
+        "label": null,
+        "measurements": {
+          "waist": 36,
+          "hips": 42,
+          "thighs": 34
+        },
+        "sortOrder": 6
+      },
+      {
+        "size": "5XL",
+        "sizeNumber": "46",
+        "label": null,
+        "measurements": {
+          "waist": 38,
+          "hips": 44,
+          "thighs": 36
+        },
+        "sortOrder": 7
+      },
+      {
+        "size": "6XL",
+        "sizeNumber": "48",
+        "label": null,
+        "measurements": {
+          "waist": 40,
+          "hips": 46,
+          "thighs": 38
+        },
+        "sortOrder": 8
+      }
+    ]
+  },
+  {
+    "code": "782",
+    "nameAr": "مشد 782",
+    "category": "مشد",
+    "sizeChartCode": "MAIN",
+    "noteAr": null,
+    "measurementDefs": [
+      {
+        "key": "waist",
+        "labelAr": "الخصر",
+        "labelEn": "Waist(CM)"
+      },
+      {
+        "key": "hips",
+        "labelAr": "الورك",
+        "labelEn": "Hips(CM)"
+      },
+      {
+        "key": "thighs",
+        "labelAr": "الفخذ",
+        "labelEn": "Thighs(CM)"
+      }
+    ],
+    "variants": [
+      {
+        "size": "S",
+        "sizeNumber": "32",
+        "label": null,
+        "measurements": {
+          "waist": 24,
+          "hips": 35,
+          "thighs": 22
+        },
+        "sortOrder": 0
+      },
+      {
+        "size": "M",
+        "sizeNumber": "34",
+        "label": null,
+        "measurements": {
+          "waist": 26,
+          "hips": 37,
+          "thighs": 24
+        },
+        "sortOrder": 1
+      },
+      {
+        "size": "L",
+        "sizeNumber": "36",
+        "label": null,
+        "measurements": {
+          "waist": 28,
+          "hips": 37,
+          "thighs": 26
+        },
+        "sortOrder": 2
+      },
+      {
+        "size": "XL",
+        "sizeNumber": "38",
+        "label": null,
+        "measurements": {
+          "waist": 30,
+          "hips": 38,
+          "thighs": 28
+        },
+        "sortOrder": 3
+      },
+      {
+        "size": "2XL",
+        "sizeNumber": "40",
+        "label": null,
+        "measurements": {
+          "waist": 32,
+          "hips": 39,
+          "thighs": 30
+        },
+        "sortOrder": 4
+      },
+      {
+        "size": "3XL",
+        "sizeNumber": "42",
+        "label": null,
+        "measurements": {
+          "waist": 34,
+          "hips": 40,
+          "thighs": 32
+        },
+        "sortOrder": 5
+      },
+      {
+        "size": "4XL",
+        "sizeNumber": "44",
+        "label": null,
+        "measurements": {
+          "waist": 36,
+          "hips": 42,
+          "thighs": 34
+        },
+        "sortOrder": 6
+      },
+      {
+        "size": "5XL",
+        "sizeNumber": "46",
+        "label": null,
+        "measurements": {
+          "waist": 38,
+          "hips": 44,
+          "thighs": 36
+        },
+        "sortOrder": 7
+      },
+      {
+        "size": "6XL",
+        "sizeNumber": "48",
+        "label": null,
+        "measurements": {
+          "waist": 40,
+          "hips": 46,
+          "thighs": 38
+        },
+        "sortOrder": 8
+      }
+    ]
+  },
+  {
+    "code": "795",
+    "nameAr": "مشد 795",
+    "category": "مشد",
+    "sizeChartCode": "MAIN",
+    "noteAr": null,
+    "measurementDefs": [
+      {
+        "key": "waist",
+        "labelAr": "الخصر",
+        "labelEn": "Waist(CM)"
+      },
+      {
+        "key": "hips",
+        "labelAr": "الورك",
+        "labelEn": "Hips(CM)"
+      },
+      {
+        "key": "thighs",
+        "labelAr": "الفخذ",
+        "labelEn": "Thighs(CM)"
+      },
+      {
+        "key": "lchest",
+        "labelAr": "الصدر السفلي",
+        "labelEn": "(CM)Lower Chest"
+      },
+      {
+        "key": "shoulders",
+        "labelAr": "بين الأكتاف",
+        "labelEn": "Between Shoulders(CM)"
+      },
+      {
+        "key": "arms",
+        "labelAr": "الأكمام",
+        "labelEn": "Arms(CM)"
+      }
+    ],
+    "variants": [
+      {
+        "size": "S",
+        "sizeNumber": "32",
+        "label": null,
+        "measurements": {
+          "waist": 24,
+          "hips": 33,
+          "thighs": 21,
+          "lchest": 30,
+          "shoulders": 31,
+          "arms": 13
+        },
+        "sortOrder": 0
+      },
+      {
+        "size": "M",
+        "sizeNumber": "34",
+        "label": null,
+        "measurements": {
+          "waist": 26,
+          "hips": 35,
+          "thighs": 23,
+          "lchest": 32,
+          "shoulders": 32,
+          "arms": 13
+        },
+        "sortOrder": 1
+      },
+      {
+        "size": "L",
+        "sizeNumber": "36",
+        "label": null,
+        "measurements": {
+          "waist": 28,
+          "hips": 38,
+          "thighs": 25,
+          "lchest": 34,
+          "shoulders": 34,
+          "arms": 15
+        },
+        "sortOrder": 2
+      },
+      {
+        "size": "XL",
+        "sizeNumber": "38",
+        "label": null,
+        "measurements": {
+          "waist": 30,
+          "hips": 40,
+          "thighs": 28,
+          "lchest": 36,
+          "shoulders": 35,
+          "arms": 15
+        },
+        "sortOrder": 3
+      },
+      {
+        "size": "2XL",
+        "sizeNumber": "40",
+        "label": null,
+        "measurements": {
+          "waist": 32,
+          "hips": 42,
+          "thighs": 30,
+          "lchest": 38,
+          "shoulders": 37,
+          "arms": 16
+        },
+        "sortOrder": 4
+      },
+      {
+        "size": "3XL",
+        "sizeNumber": "42",
+        "label": null,
+        "measurements": {
+          "waist": 34,
+          "hips": 44,
+          "thighs": 32,
+          "lchest": 40,
+          "shoulders": 39,
+          "arms": 16
+        },
+        "sortOrder": 5
+      },
+      {
+        "size": "4XL",
+        "sizeNumber": "44",
+        "label": null,
+        "measurements": {
+          "waist": 36,
+          "hips": 46,
+          "thighs": 34,
+          "lchest": 42,
+          "shoulders": 41,
+          "arms": 17
+        },
+        "sortOrder": 6
+      },
+      {
+        "size": "5XL",
+        "sizeNumber": "46",
+        "label": null,
+        "measurements": {
+          "waist": 38,
+          "hips": 48,
+          "thighs": 36,
+          "lchest": 44,
+          "shoulders": 44,
+          "arms": 17
+        },
+        "sortOrder": 7
+      }
+    ]
+  },
+  {
+    "code": "704",
+    "nameAr": "مشد 704",
+    "category": "مشد",
+    "sizeChartCode": "MAIN",
+    "noteAr": null,
+    "measurementDefs": [
+      {
+        "key": "waist",
+        "labelAr": "الخصر",
+        "labelEn": "Waist(CM)"
+      },
+      {
+        "key": "hips",
+        "labelAr": "الورك",
+        "labelEn": "Hips(CM)"
+      },
+      {
+        "key": "thighs",
+        "labelAr": "الفخذ",
+        "labelEn": "Thighs(CM)"
+      }
+    ],
+    "variants": [
+      {
+        "size": "S",
+        "sizeNumber": "32",
+        "label": null,
+        "measurements": {
+          "waist": 28,
+          "hips": 38,
+          "thighs": 22
+        },
+        "sortOrder": 0
+      },
+      {
+        "size": "M",
+        "sizeNumber": "34",
+        "label": null,
+        "measurements": {
+          "waist": 30,
+          "hips": 40,
+          "thighs": 24
+        },
+        "sortOrder": 1
+      },
+      {
+        "size": "L",
+        "sizeNumber": "36",
+        "label": null,
+        "measurements": {
+          "waist": 32,
+          "hips": 42,
+          "thighs": 26
+        },
+        "sortOrder": 2
+      },
+      {
+        "size": "XL",
+        "sizeNumber": "38",
+        "label": null,
+        "measurements": {
+          "waist": 34,
+          "hips": 42,
+          "thighs": 26
+        },
+        "sortOrder": 3
+      },
+      {
+        "size": "2XL",
+        "sizeNumber": "40",
+        "label": null,
+        "measurements": {
+          "waist": 36,
+          "hips": 44,
+          "thighs": 27
+        },
+        "sortOrder": 4
+      },
+      {
+        "size": "3XL",
+        "sizeNumber": "42",
+        "label": null,
+        "measurements": {
+          "waist": 38,
+          "hips": 45,
+          "thighs": 28
+        },
+        "sortOrder": 5
+      },
+      {
+        "size": "4XL",
+        "sizeNumber": "44",
+        "label": null,
+        "measurements": {
+          "waist": 40,
+          "hips": 46,
+          "thighs": 29
+        },
+        "sortOrder": 6
+      },
+      {
+        "size": "5XL",
+        "sizeNumber": "46",
+        "label": null,
+        "measurements": {
+          "waist": 42,
+          "hips": 48,
+          "thighs": 30
+        },
+        "sortOrder": 7
+      }
+    ]
+  },
+  {
+    "code": "706",
+    "nameAr": "مشد 706",
+    "category": "مشد",
+    "sizeChartCode": "MAIN",
+    "noteAr": null,
+    "measurementDefs": [
+      {
+        "key": "waist",
+        "labelAr": "الخصر",
+        "labelEn": "Waist(CM)"
+      },
+      {
+        "key": "hips",
+        "labelAr": "الورك",
+        "labelEn": "Hips(CM)"
+      },
+      {
+        "key": "thighs",
+        "labelAr": "الفخذ",
+        "labelEn": "Thighs(CM)"
+      }
+    ],
+    "variants": [
+      {
+        "size": "S",
+        "sizeNumber": "32",
+        "label": null,
+        "measurements": {
+          "waist": 28,
+          "hips": 38,
+          "thighs": 22
+        },
+        "sortOrder": 0
+      },
+      {
+        "size": "M",
+        "sizeNumber": "34",
+        "label": null,
+        "measurements": {
+          "waist": 30,
+          "hips": 40,
+          "thighs": 24
+        },
+        "sortOrder": 1
+      },
+      {
+        "size": "L",
+        "sizeNumber": "36",
+        "label": null,
+        "measurements": {
+          "waist": 32,
+          "hips": 42,
+          "thighs": 26
+        },
+        "sortOrder": 2
+      },
+      {
+        "size": "XL",
+        "sizeNumber": "38",
+        "label": null,
+        "measurements": {
+          "waist": 34,
+          "hips": 42,
+          "thighs": 26
+        },
+        "sortOrder": 3
+      },
+      {
+        "size": "2XL",
+        "sizeNumber": "40",
+        "label": null,
+        "measurements": {
+          "waist": 36,
+          "hips": 44,
+          "thighs": 27
+        },
+        "sortOrder": 4
+      },
+      {
+        "size": "3XL",
+        "sizeNumber": "42",
+        "label": null,
+        "measurements": {
+          "waist": 38,
+          "hips": 45,
+          "thighs": 28
+        },
+        "sortOrder": 5
+      },
+      {
+        "size": "4XL",
+        "sizeNumber": "44",
+        "label": null,
+        "measurements": {
+          "waist": 40,
+          "hips": 46,
+          "thighs": 29
+        },
+        "sortOrder": 6
+      },
+      {
+        "size": "5XL",
+        "sizeNumber": "46",
+        "label": null,
+        "measurements": {
+          "waist": 42,
+          "hips": 48,
+          "thighs": 30
+        },
+        "sortOrder": 7
+      }
+    ]
+  },
+  {
+    "code": "672",
+    "nameAr": "مشد 672",
+    "category": "مشد",
+    "sizeChartCode": "MAIN",
+    "noteAr": null,
+    "measurementDefs": [
+      {
+        "key": "arms",
+        "labelAr": "الأكمام",
+        "labelEn": "Arms(CM)"
+      },
+      {
+        "key": "shoulders",
+        "labelAr": "الأكتاف",
+        "labelEn": "Shoulders(CM)"
+      },
+      {
+        "key": "lchest",
+        "labelAr": "الصدر السفلي",
+        "labelEn": "(CM)Lower Chest"
+      }
+    ],
+    "variants": [
+      {
+        "size": "S",
+        "sizeNumber": "32",
+        "label": null,
+        "measurements": {
+          "arms": 13,
+          "shoulders": 18,
+          "lchest": 28
+        },
+        "sortOrder": 0
+      },
+      {
+        "size": "M",
+        "sizeNumber": "34",
+        "label": null,
+        "measurements": {
+          "arms": 13,
+          "shoulders": 18,
+          "lchest": 30
+        },
+        "sortOrder": 1
+      },
+      {
+        "size": "L",
+        "sizeNumber": "36",
+        "label": null,
+        "measurements": {
+          "arms": 15,
+          "shoulders": 20,
+          "lchest": 32
+        },
+        "sortOrder": 2
+      },
+      {
+        "size": "XL",
+        "sizeNumber": "38",
+        "label": null,
+        "measurements": {
+          "arms": 15,
+          "shoulders": 20,
+          "lchest": 34
+        },
+        "sortOrder": 3
+      },
+      {
+        "size": "2XL",
+        "sizeNumber": "40",
+        "label": null,
+        "measurements": {
+          "arms": 17,
+          "shoulders": 21,
+          "lchest": 36
+        },
+        "sortOrder": 4
+      },
+      {
+        "size": "3XL",
+        "sizeNumber": "42",
+        "label": null,
+        "measurements": {
+          "arms": 18,
+          "shoulders": 22,
+          "lchest": 38
+        },
+        "sortOrder": 5
+      },
+      {
+        "size": "4XL",
+        "sizeNumber": "44",
+        "label": null,
+        "measurements": {
+          "arms": 19,
+          "shoulders": 23,
+          "lchest": 40
+        },
+        "sortOrder": 6
+      },
+      {
+        "size": "5XL",
+        "sizeNumber": "46",
+        "label": null,
+        "measurements": {
+          "arms": 19,
+          "shoulders": 23,
+          "lchest": 42
+        },
+        "sortOrder": 7
+      }
+    ]
+  },
+  {
+    "code": "787",
+    "nameAr": "مشد 787",
+    "category": "مشد",
+    "sizeChartCode": "787",
+    "noteAr": null,
+    "measurementDefs": [
+      {
+        "key": "waist",
+        "labelAr": "الخصر",
+        "labelEn": "Waist(CM)"
+      },
+      {
+        "key": "hips",
+        "labelAr": "الورك",
+        "labelEn": "Hips(CM)"
+      },
+      {
+        "key": "thighs",
+        "labelAr": "الفخذ",
+        "labelEn": "Thighs(CM)"
+      },
+      {
+        "key": "lchest",
+        "labelAr": "الصدر السفلي",
+        "labelEn": "(CM)Lower Chest"
+      },
+      {
+        "key": "shoulders",
+        "labelAr": "بين الأكتاف",
+        "labelEn": "Between Shoulders(CM)"
+      },
+      {
+        "key": "arms",
+        "labelAr": "الأكمام",
+        "labelEn": "Arms(CM)"
+      }
+    ],
+    "variants": [
+      {
+        "size": "XS",
+        "sizeNumber": "30",
+        "label": null,
+        "measurements": {
+          "waist": 22,
+          "hips": 30,
+          "thighs": 18,
+          "lchest": 28,
+          "shoulders": 30,
+          "arms": 12
+        },
+        "sortOrder": 0
+      },
+      {
+        "size": "S",
+        "sizeNumber": "32",
+        "label": null,
+        "measurements": {
+          "waist": 24,
+          "hips": 33,
+          "thighs": 21,
+          "lchest": 30,
+          "shoulders": 31,
+          "arms": 13
+        },
+        "sortOrder": 1
+      },
+      {
+        "size": "M",
+        "sizeNumber": "34",
+        "label": null,
+        "measurements": {
+          "waist": 26,
+          "hips": 35,
+          "thighs": 23,
+          "lchest": 32,
+          "shoulders": 32,
+          "arms": 13
+        },
+        "sortOrder": 2
+      },
+      {
+        "size": "L",
+        "sizeNumber": "36",
+        "label": null,
+        "measurements": {
+          "waist": 28,
+          "hips": 38,
+          "thighs": 25,
+          "lchest": 34,
+          "shoulders": 34,
+          "arms": 15
+        },
+        "sortOrder": 3
+      },
+      {
+        "size": "XL",
+        "sizeNumber": "38",
+        "label": null,
+        "measurements": {
+          "waist": 30,
+          "hips": 40,
+          "thighs": 28,
+          "lchest": 36,
+          "shoulders": 35,
+          "arms": 15
+        },
+        "sortOrder": 4
+      },
+      {
+        "size": "2XL",
+        "sizeNumber": "40",
+        "label": null,
+        "measurements": {
+          "waist": 32,
+          "hips": 42,
+          "thighs": 30,
+          "lchest": 38,
+          "shoulders": 37,
+          "arms": 16
+        },
+        "sortOrder": 5
+      },
+      {
+        "size": "3XL",
+        "sizeNumber": "42",
+        "label": null,
+        "measurements": {
+          "waist": 34,
+          "hips": 44,
+          "thighs": 32,
+          "lchest": 40,
+          "shoulders": 39,
+          "arms": 16
+        },
+        "sortOrder": 6
+      },
+      {
+        "size": "4XL",
+        "sizeNumber": "44",
+        "label": null,
+        "measurements": {
+          "waist": 36,
+          "hips": 46,
+          "thighs": 34,
+          "lchest": 42,
+          "shoulders": 41,
+          "arms": 17
+        },
+        "sortOrder": 7
+      },
+      {
+        "size": "5XL",
+        "sizeNumber": "46",
+        "label": null,
+        "measurements": {
+          "waist": 38,
+          "hips": 48,
+          "thighs": 36,
+          "lchest": 44,
+          "shoulders": 44,
+          "arms": 17
+        },
+        "sortOrder": 8
+      }
+    ]
+  },
+  {
+    "code": "789",
+    "nameAr": "مشد 789",
+    "category": "مشد",
+    "sizeChartCode": "789",
+    "noteAr": null,
+    "measurementDefs": [
+      {
+        "key": "waist",
+        "labelAr": "الخصر",
+        "labelEn": "Waist(CM)"
+      },
+      {
+        "key": "hips",
+        "labelAr": "الورك",
+        "labelEn": "Hips(CM)"
+      },
+      {
+        "key": "thighs",
+        "labelAr": "الفخذ",
+        "labelEn": "Thighs(CM)"
+      },
+      {
+        "key": "lchest",
+        "labelAr": "الصدر السفلي",
+        "labelEn": "(CM)Lower Chest"
+      },
+      {
+        "key": "shoulders",
+        "labelAr": "بين الأكتاف",
+        "labelEn": "Between Shoulders(CM)"
+      },
+      {
+        "key": "arms",
+        "labelAr": "الأكمام",
+        "labelEn": "Arms(CM)"
+      }
+    ],
+    "variants": [
+      {
+        "size": "S",
+        "sizeNumber": "32",
+        "label": null,
+        "measurements": {
+          "waist": 24,
+          "hips": 33,
+          "thighs": 21,
+          "lchest": 30,
+          "shoulders": 31,
+          "arms": 13
+        },
+        "sortOrder": 0
+      },
+      {
+        "size": "M",
+        "sizeNumber": "34",
+        "label": null,
+        "measurements": {
+          "waist": 26,
+          "hips": 35,
+          "thighs": 23,
+          "lchest": 32,
+          "shoulders": 32,
+          "arms": 13
+        },
+        "sortOrder": 1
+      },
+      {
+        "size": "L",
+        "sizeNumber": "36",
+        "label": null,
+        "measurements": {
+          "waist": 28,
+          "hips": 38,
+          "thighs": 25,
+          "lchest": 34,
+          "shoulders": 34,
+          "arms": 15
+        },
+        "sortOrder": 2
+      },
+      {
+        "size": "XL",
+        "sizeNumber": "38",
+        "label": null,
+        "measurements": {
+          "waist": 30,
+          "hips": 40,
+          "thighs": 28,
+          "lchest": 36,
+          "shoulders": 35,
+          "arms": 15
+        },
+        "sortOrder": 3
+      },
+      {
+        "size": "2XL",
+        "sizeNumber": "40",
+        "label": null,
+        "measurements": {
+          "waist": 32,
+          "hips": 42,
+          "thighs": 30,
+          "lchest": 38,
+          "shoulders": 37,
+          "arms": 16
+        },
+        "sortOrder": 4
+      },
+      {
+        "size": "3XL",
+        "sizeNumber": "42",
+        "label": null,
+        "measurements": {
+          "waist": 34,
+          "hips": 44,
+          "thighs": 32,
+          "lchest": 40,
+          "shoulders": 39,
+          "arms": 16
+        },
+        "sortOrder": 5
+      },
+      {
+        "size": "4XL",
+        "sizeNumber": "44",
+        "label": null,
+        "measurements": {
+          "waist": 36,
+          "hips": 46,
+          "thighs": 34,
+          "lchest": 42,
+          "shoulders": 41,
+          "arms": 17
+        },
+        "sortOrder": 6
+      },
+      {
+        "size": "5XL",
+        "sizeNumber": "46",
+        "label": null,
+        "measurements": {
+          "waist": 38,
+          "hips": 48,
+          "thighs": 36,
+          "lchest": 44,
+          "shoulders": 44,
+          "arms": 17
+        },
+        "sortOrder": 7
+      }
+    ]
+  },
+  {
+    "code": "752",
+    "nameAr": "مشد 752",
+    "category": "مشد",
+    "sizeChartCode": "752",
+    "noteAr": null,
+    "measurementDefs": [
+      {
+        "key": "waist",
+        "labelAr": "الخصر",
+        "labelEn": "Waist(CM)"
+      },
+      {
+        "key": "down",
+        "labelAr": "الطول",
+        "labelEn": "DOWN(CM)"
+      },
+      {
+        "key": "lchest",
+        "labelAr": "الصدر السفلي",
+        "labelEn": "(CM)Lower Chest"
+      }
+    ],
+    "variants": [
+      {
+        "size": "S",
+        "sizeNumber": "32",
+        "label": null,
+        "measurements": {
+          "waist": 28,
+          "down": 33,
+          "lchest": 30
+        },
+        "sortOrder": 0
+      },
+      {
+        "size": "M",
+        "sizeNumber": "34",
+        "label": null,
+        "measurements": {
+          "waist": 30,
+          "down": 34,
+          "lchest": 32
+        },
+        "sortOrder": 1
+      },
+      {
+        "size": "L",
+        "sizeNumber": "36",
+        "label": null,
+        "measurements": {
+          "waist": 32,
+          "down": 36,
+          "lchest": 34
+        },
+        "sortOrder": 2
+      },
+      {
+        "size": "XL",
+        "sizeNumber": "38",
+        "label": null,
+        "measurements": {
+          "waist": 34,
+          "down": 38,
+          "lchest": 36
+        },
+        "sortOrder": 3
+      },
+      {
+        "size": "2XL",
+        "sizeNumber": "40",
+        "label": null,
+        "measurements": {
+          "waist": 36,
+          "down": 40,
+          "lchest": 38
+        },
+        "sortOrder": 4
+      },
+      {
+        "size": "3XL",
+        "sizeNumber": "42",
+        "label": null,
+        "measurements": {
+          "waist": 38,
+          "down": 42,
+          "lchest": 40
+        },
+        "sortOrder": 5
+      },
+      {
+        "size": "4XL",
+        "sizeNumber": "44",
+        "label": null,
+        "measurements": {
+          "waist": 40,
+          "down": 45,
+          "lchest": 42
+        },
+        "sortOrder": 6
+      }
+    ]
+  },
+  {
+    "code": "754-1",
+    "nameAr": "مشد 754",
+    "category": "مشد",
+    "sizeChartCode": "754-1",
+    "noteAr": null,
+    "measurementDefs": [
+      {
+        "key": "waist",
+        "labelAr": "الخصر",
+        "labelEn": "Waist(CM)"
+      },
+      {
+        "key": "down",
+        "labelAr": "الطول",
+        "labelEn": "DOWN(CM)"
+      },
+      {
+        "key": "lchest",
+        "labelAr": "الصدر السفلي",
+        "labelEn": "(CM)Lower Chest"
+      }
+    ],
+    "variants": [
+      {
+        "size": "S",
+        "sizeNumber": "32",
+        "label": null,
+        "measurements": {
+          "waist": 28,
+          "down": 33,
+          "lchest": 30
+        },
+        "sortOrder": 0
+      },
+      {
+        "size": "M",
+        "sizeNumber": "34",
+        "label": null,
+        "measurements": {
+          "waist": 30,
+          "down": 34,
+          "lchest": 32
+        },
+        "sortOrder": 1
+      },
+      {
+        "size": "L",
+        "sizeNumber": "36",
+        "label": null,
+        "measurements": {
+          "waist": 32,
+          "down": 36,
+          "lchest": 34
+        },
+        "sortOrder": 2
+      },
+      {
+        "size": "XL",
+        "sizeNumber": "38",
+        "label": null,
+        "measurements": {
+          "waist": 34,
+          "down": 38,
+          "lchest": 36
+        },
+        "sortOrder": 3
+      },
+      {
+        "size": "2XL",
+        "sizeNumber": "40",
+        "label": null,
+        "measurements": {
+          "waist": 36,
+          "down": 40,
+          "lchest": 38
+        },
+        "sortOrder": 4
+      },
+      {
+        "size": "3XL",
+        "sizeNumber": "42",
+        "label": null,
+        "measurements": {
+          "waist": 38,
+          "down": 42,
+          "lchest": 40
+        },
+        "sortOrder": 5
+      },
+      {
+        "size": "4XL",
+        "sizeNumber": "44",
+        "label": null,
+        "measurements": {
+          "waist": 40,
+          "down": 45,
+          "lchest": 42
+        },
+        "sortOrder": 6
+      }
+    ]
+  },
+  {
+    "code": "811",
+    "nameAr": "مشد 811",
+    "category": "مشد",
+    "sizeChartCode": "811",
+    "noteAr": null,
+    "measurementDefs": [
+      {
+        "key": "down",
+        "labelAr": "الطول",
+        "labelEn": "DOWN(CM)"
+      },
+      {
+        "key": "waist",
+        "labelAr": "الخصر",
+        "labelEn": "Waist(CM)"
+      },
+      {
+        "key": "shoulders",
+        "labelAr": "بين الأكتاف",
+        "labelEn": "Between Shoulders(CM)"
+      }
+    ],
+    "variants": [
+      {
+        "size": "XS",
+        "sizeNumber": "30",
+        "label": null,
+        "measurements": {
+          "down": 34,
+          "waist": 34,
+          "shoulders": 34
+        },
+        "sortOrder": 0
+      },
+      {
+        "size": "S",
+        "sizeNumber": "32",
+        "label": null,
+        "measurements": {
+          "down": 37,
+          "waist": 37,
+          "shoulders": 37
+        },
+        "sortOrder": 1
+      },
+      {
+        "size": "M",
+        "sizeNumber": "34",
+        "label": null,
+        "measurements": {
+          "down": 40,
+          "waist": 40,
+          "shoulders": 40
+        },
+        "sortOrder": 2
+      },
+      {
+        "size": "L",
+        "sizeNumber": "36",
+        "label": null,
+        "measurements": {
+          "down": 43,
+          "waist": 43,
+          "shoulders": 43
+        },
+        "sortOrder": 3
+      },
+      {
+        "size": "XL",
+        "sizeNumber": "38",
+        "label": null,
+        "measurements": {
+          "down": 46,
+          "waist": 46,
+          "shoulders": 46
+        },
+        "sortOrder": 4
+      },
+      {
+        "size": "2XL",
+        "sizeNumber": "40",
+        "label": null,
+        "measurements": {
+          "down": 49,
+          "waist": 49,
+          "shoulders": 49
+        },
+        "sortOrder": 5
+      },
+      {
+        "size": "3XL",
+        "sizeNumber": "42",
+        "label": null,
+        "measurements": {
+          "down": 52,
+          "waist": 52,
+          "shoulders": 52
+        },
+        "sortOrder": 6
+      },
+      {
+        "size": "4XL",
+        "sizeNumber": "44",
+        "label": null,
+        "measurements": {
+          "down": 55,
+          "waist": 55,
+          "shoulders": 55
+        },
+        "sortOrder": 7
+      }
+    ]
+  },
+  {
+    "code": "670",
+    "nameAr": "مشد 670",
+    "category": "مشد",
+    "sizeChartCode": "670",
+    "noteAr": null,
+    "measurementDefs": [
+      {
+        "key": "down",
+        "labelAr": "الطول",
+        "labelEn": "DOWN(CM)"
+      },
+      {
+        "key": "chest",
+        "labelAr": "الصدر",
+        "labelEn": "(CM)Chest \"O\""
+      },
+      {
+        "key": "shoulders",
+        "labelAr": "بين الأكتاف",
+        "labelEn": "Between Shoulders(CM)"
+      }
+    ],
+    "variants": [
+      {
+        "size": "S",
+        "sizeNumber": "32",
+        "label": null,
+        "measurements": {
+          "down": 31,
+          "chest": 49,
+          "shoulders": 21
+        },
+        "sortOrder": 0
+      },
+      {
+        "size": "M",
+        "sizeNumber": "34",
+        "label": null,
+        "measurements": {
+          "down": 34,
+          "chest": 50,
+          "shoulders": 23
+        },
+        "sortOrder": 1
+      },
+      {
+        "size": "L",
+        "sizeNumber": "36",
+        "label": null,
+        "measurements": {
+          "down": 37,
+          "chest": 50,
+          "shoulders": 25
+        },
+        "sortOrder": 2
+      },
+      {
+        "size": "XL",
+        "sizeNumber": "38",
+        "label": null,
+        "measurements": {
+          "down": 40,
+          "chest": 50,
+          "shoulders": 27
+        },
+        "sortOrder": 3
+      },
+      {
+        "size": "2XL",
+        "sizeNumber": "40",
+        "label": null,
+        "measurements": {
+          "down": 43,
+          "chest": 50,
+          "shoulders": 29
+        },
+        "sortOrder": 4
+      }
+    ]
+  },
+  {
+    "code": "1010",
+    "nameAr": "مشد 1010",
+    "category": "مشد",
+    "sizeChartCode": "1010",
+    "noteAr": "32/34 = S/M  •  36/38 = L/XL",
+    "measurementDefs": [
+      {
+        "key": "neck",
+        "labelAr": "الرقبة",
+        "labelEn": "Neck(CM)"
+      },
+      {
+        "key": "face",
+        "labelAr": "الوجه",
+        "labelEn": "Face(CM)"
+      },
+      {
+        "key": "width",
+        "labelAr": "العرض",
+        "labelEn": "(CM)Width"
+      }
+    ],
+    "variants": [
+      {
+        "size": "S",
+        "sizeNumber": "32 / 34",
+        "label": "S / M",
+        "measurements": {
+          "neck": 18,
+          "face": 20,
+          "width": 13
+        },
+        "sortOrder": 0
+      },
+      {
+        "size": "XL",
+        "sizeNumber": "36 / 38",
+        "label": "L / XL",
+        "measurements": {
+          "neck": 23,
+          "face": 27,
+          "width": 17
+        },
+        "sortOrder": 1
+      }
+    ]
+  }
+]

@@ -1,0 +1,486 @@
+[
+  {
+    "code": "MAIN",
+    "name": "Groupe principal (781 782 795 704 706 672)",
+    "method": "HEIGHT_WEIGHT",
+    "heightRanges": [
+      {
+        "maxHeight": 157,
+        "size": "M"
+      },
+      {
+        "maxHeight": 166,
+        "size": "L"
+      },
+      {
+        "maxHeight": 174,
+        "size": "XL"
+      },
+      {
+        "maxHeight": 183,
+        "size": "2XL"
+      },
+      {
+        "maxHeight": 190,
+        "size": "3XL"
+      }
+    ],
+    "upwardRules": [
+      {
+        "maxDeviation": 9,
+        "steps": 0
+      },
+      {
+        "maxDeviation": 14,
+        "steps": 1
+      },
+      {
+        "maxDeviation": 19,
+        "steps": 2
+      },
+      {
+        "maxDeviation": 26,
+        "steps": 3
+      },
+      {
+        "maxDeviation": 29,
+        "steps": 4
+      },
+      {
+        "maxDeviation": 38,
+        "steps": 5
+      },
+      {
+        "maxDeviation": 49,
+        "steps": 6
+      },
+      {
+        "maxDeviation": null,
+        "steps": 7
+      }
+    ],
+    "downwardRules": [
+      {
+        "maxDeviation": 3,
+        "steps": 0
+      },
+      {
+        "maxDeviation": 8,
+        "steps": 1
+      },
+      {
+        "maxDeviation": 11,
+        "steps": 2
+      },
+      {
+        "maxDeviation": 13,
+        "steps": 3
+      },
+      {
+        "maxDeviation": null,
+        "steps": 4
+      }
+    ]
+  },
+  {
+    "code": "787",
+    "name": "Groupe 787",
+    "method": "HEIGHT_WEIGHT",
+    "heightRanges": [
+      {
+        "maxHeight": 154,
+        "size": "XS"
+      },
+      {
+        "maxHeight": 165,
+        "size": "S"
+      },
+      {
+        "maxHeight": 176,
+        "size": "M"
+      },
+      {
+        "maxHeight": 183,
+        "size": "L"
+      },
+      {
+        "maxHeight": 190,
+        "size": "XL"
+      }
+    ],
+    "upwardRules": [
+      {
+        "maxDeviation": 4,
+        "steps": 0
+      },
+      {
+        "maxDeviation": 15,
+        "steps": 1
+      },
+      {
+        "maxDeviation": 21,
+        "steps": 2
+      },
+      {
+        "maxDeviation": 30,
+        "steps": 3
+      },
+      {
+        "maxDeviation": 36,
+        "steps": 4
+      },
+      {
+        "maxDeviation": 44,
+        "steps": 5
+      },
+      {
+        "maxDeviation": 45,
+        "steps": 6
+      },
+      {
+        "maxDeviation": null,
+        "steps": 7
+      }
+    ],
+    "downwardRules": [
+      {
+        "maxDeviation": 5,
+        "steps": 0
+      },
+      {
+        "maxDeviation": null,
+        "steps": 1
+      }
+    ]
+  },
+  {
+    "code": "789",
+    "name": "Groupe 789",
+    "method": "HEIGHT_WEIGHT",
+    "heightRanges": [
+      {
+        "maxHeight": 159,
+        "size": "S"
+      },
+      {
+        "maxHeight": 174,
+        "size": "M"
+      },
+      {
+        "maxHeight": 183,
+        "size": "L"
+      },
+      {
+        "maxHeight": 190,
+        "size": "XL"
+      }
+    ],
+    "upwardRules": [
+      {
+        "maxDeviation": 11,
+        "steps": 0
+      },
+      {
+        "maxDeviation": 21,
+        "steps": 1
+      },
+      {
+        "maxDeviation": 30,
+        "steps": 2
+      },
+      {
+        "maxDeviation": 36,
+        "steps": 3
+      },
+      {
+        "maxDeviation": 44,
+        "steps": 4
+      },
+      {
+        "maxDeviation": 54,
+        "steps": 5
+      },
+      {
+        "maxDeviation": null,
+        "steps": 6
+      }
+    ],
+    "downwardRules": [
+      {
+        "maxDeviation": null,
+        "steps": 1
+      }
+    ]
+  },
+  {
+    "code": "752",
+    "name": "Groupe 752",
+    "method": "HEIGHT_WEIGHT",
+    "heightRanges": [
+      {
+        "maxHeight": 159,
+        "size": "S"
+      },
+      {
+        "maxHeight": 174,
+        "size": "M"
+      },
+      {
+        "maxHeight": 183,
+        "size": "L"
+      },
+      {
+        "maxHeight": 190,
+        "size": "XL"
+      }
+    ],
+    "upwardRules": [
+      {
+        "maxDeviation": 8,
+        "steps": 0
+      },
+      {
+        "maxDeviation": 19,
+        "steps": 1
+      },
+      {
+        "maxDeviation": 27,
+        "steps": 2
+      },
+      {
+        "maxDeviation": 35,
+        "steps": 3
+      },
+      {
+        "maxDeviation": 38,
+        "steps": 4
+      },
+      {
+        "maxDeviation": 44,
+        "steps": 5
+      },
+      {
+        "maxDeviation": null,
+        "steps": 6
+      }
+    ],
+    "downwardRules": [
+      {
+        "maxDeviation": 9,
+        "steps": 0
+      },
+      {
+        "maxDeviation": null,
+        "steps": 1
+      }
+    ]
+  },
+  {
+    "code": "754-1",
+    "name": "Groupe 754-1",
+    "method": "HEIGHT_WEIGHT",
+    "heightRanges": [
+      {
+        "maxHeight": 159,
+        "size": "S"
+      },
+      {
+        "maxHeight": 169,
+        "size": "M"
+      },
+      {
+        "maxHeight": 183,
+        "size": "L"
+      },
+      {
+        "maxHeight": 190,
+        "size": "XL"
+      }
+    ],
+    "upwardRules": [
+      {
+        "maxDeviation": 7,
+        "steps": 0
+      },
+      {
+        "maxDeviation": 12,
+        "steps": 1
+      },
+      {
+        "maxDeviation": 20,
+        "steps": 2
+      },
+      {
+        "maxDeviation": 29,
+        "steps": 3
+      },
+      {
+        "maxDeviation": 39,
+        "steps": 4
+      },
+      {
+        "maxDeviation": null,
+        "steps": 5
+      }
+    ],
+    "downwardRules": [
+      {
+        "maxDeviation": 5,
+        "steps": 0
+      },
+      {
+        "maxDeviation": null,
+        "steps": 1
+      }
+    ]
+  },
+  {
+    "code": "811",
+    "name": "Groupe 811",
+    "method": "HEIGHT_WEIGHT",
+    "heightRanges": [
+      {
+        "maxHeight": 169,
+        "size": "XS"
+      },
+      {
+        "maxHeight": 179,
+        "size": "S"
+      },
+      {
+        "maxHeight": 190,
+        "size": "M"
+      },
+      {
+        "maxHeight": 195,
+        "size": "L"
+      },
+      {
+        "maxHeight": 205,
+        "size": "XL"
+      },
+      {
+        "maxHeight": 211,
+        "size": "2XL"
+      }
+    ],
+    "upwardRules": [
+      {
+        "maxDeviation": 9,
+        "steps": 0
+      },
+      {
+        "maxDeviation": 15,
+        "steps": 1
+      },
+      {
+        "maxDeviation": 25,
+        "steps": 2
+      },
+      {
+        "maxDeviation": 30,
+        "steps": 3
+      },
+      {
+        "maxDeviation": 40,
+        "steps": 4
+      },
+      {
+        "maxDeviation": null,
+        "steps": 5
+      }
+    ],
+    "downwardRules": [
+      {
+        "maxDeviation": 9,
+        "steps": 0
+      },
+      {
+        "maxDeviation": null,
+        "steps": 1
+      }
+    ]
+  },
+  {
+    "code": "670",
+    "name": "Groupe 670",
+    "method": "HEIGHT_WEIGHT",
+    "heightRanges": [
+      {
+        "maxHeight": 169,
+        "size": "S"
+      },
+      {
+        "maxHeight": 179,
+        "size": "M"
+      },
+      {
+        "maxHeight": 189,
+        "size": "L"
+      },
+      {
+        "maxHeight": 190,
+        "size": "XL"
+      }
+    ],
+    "upwardRules": [
+      {
+        "maxDeviation": 6,
+        "steps": 0
+      },
+      {
+        "maxDeviation": 9,
+        "steps": 1
+      },
+      {
+        "maxDeviation": 20,
+        "steps": 2
+      },
+      {
+        "maxDeviation": 30,
+        "steps": 3
+      },
+      {
+        "maxDeviation": null,
+        "steps": 4
+      }
+    ],
+    "downwardRules": [
+      {
+        "maxDeviation": 9,
+        "steps": 0
+      },
+      {
+        "maxDeviation": null,
+        "steps": 1
+      }
+    ]
+  },
+  {
+    "code": "1010",
+    "name": "Groupe 1010 (seuil de poids)",
+    "method": "WEIGHT_THRESHOLD",
+    "weightThresholds": {
+      "below": "S",
+      "atOrAbove": "XL",
+      "ranges": [
+        {
+          "maxHeight": 150,
+          "threshold": 59
+        },
+        {
+          "maxHeight": 157,
+          "threshold": 69
+        },
+        {
+          "maxHeight": 170,
+          "threshold": 79
+        },
+        {
+          "maxHeight": null,
+          "threshold": 80
+        }
+      ]
+    }
+  }
+]
