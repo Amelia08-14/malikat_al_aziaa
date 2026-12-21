@@ -156,34 +156,50 @@ export async function createOrder(input: CheckoutInput) {
   return prisma.order.update({ where: { id: order.id }, data: { number }, include: { items: true } });
 }
 
+type Tx = Prisma.TransactionClient;
+
+async function moveStock(tx: Tx, orderId: number, direction: "take" | "giveBack") {
+  const items = await tx.orderItem.findMany({ where: { orderId } });
+  for (const item of items) {
+    if (!item.variantId) continue;
+    const stock = direction === "take" ? { decrement: item.quantity } : { increment: item.quantity };
+    await tx.productVariant.update({ where: { id: item.variantId }, data: { stock } });
+  }
+}
+
 // Paiement confirmé : commande payée, stock décrémenté, code promo compté.
+// Peut être appelé plusieurs fois (webhook répété, page de confirmation) : seul
+// le premier appel fait passer la commande de NEW à PAID et touche au stock.
 export async function markOrderPaid(orderId: number, payment: Prisma.PaymentUpdateInput & { id: number }) {
   return prisma.$transaction(async (tx) => {
-    const order = await tx.order.findUniqueOrThrow({ where: { id: orderId }, include: { items: true } });
     const { id: paymentId, ...paymentData } = payment;
-    await tx.payment.update({ where: { id: paymentId }, data: { ...paymentData, status: "SUCCEEDED" } });
-    if (order.status !== "NEW") return order; // déjà traitée (webhook reçu deux fois)
-    for (const item of order.items) {
-      if (item.variantId) {
-        await tx.productVariant.update({ where: { id: item.variantId }, data: { stock: { decrement: item.quantity } } });
-      }
-    }
+    // Un paiement déjà remboursé ne redevient pas « réussi »
+    await tx.payment.updateMany({
+      where: { id: paymentId, status: { not: "REFUNDED" } },
+      data: { ...(paymentData as Prisma.PaymentUpdateManyMutationInput), status: "SUCCEEDED" },
+    });
+    const { count } = await tx.order.updateMany({ where: { id: orderId, status: "NEW" }, data: { status: "PAID", paidAt: new Date() } });
+    const order = await tx.order.findUniqueOrThrow({ where: { id: orderId } });
+    if (!count) return order;
+    await moveStock(tx, orderId, "take");
     if (order.promoCodeId) {
       await tx.promoCode.update({ where: { id: order.promoCodeId }, data: { usedCount: { increment: 1 } } });
     }
-    return tx.order.update({ where: { id: orderId }, data: { status: "PAID", paidAt: new Date() } });
+    return order;
   });
 }
 
-const STOCK_TAKEN = new Set(["PAID", "PREPARING", "SHIPPED", "DELIVERED"]);
-
-// Annulation / remboursement : on remet en stock si le stock avait été retiré.
-export async function restockIfNeeded(tx: Prisma.TransactionClient, orderId: number) {
-  const order = await tx.order.findUniqueOrThrow({ where: { id: orderId }, include: { items: true } });
-  if (!STOCK_TAKEN.has(order.status)) return;
-  for (const item of order.items) {
-    if (item.variantId) {
-      await tx.productVariant.update({ where: { id: item.variantId }, data: { stock: { increment: item.quantity } } });
-    }
-  }
+// Remboursement total (bouton de l'admin ou remboursement fait dans Stripe).
+// Peut aussi être appelé deux fois : le stock n'est rendu qu'une fois.
+export async function markOrderRefunded(orderId: number, paymentId: number) {
+  return prisma.$transaction(async (tx) => {
+    const payment = await tx.payment.findUniqueOrThrow({ where: { id: paymentId } });
+    await tx.payment.update({ where: { id: paymentId }, data: { status: "REFUNDED", refundedAmount: payment.amount } });
+    const { count } = await tx.order.updateMany({
+      where: { id: orderId, status: { in: ["PAID", "PREPARING", "SHIPPED", "DELIVERED"] } },
+      data: { status: "REFUNDED" },
+    });
+    if (count) await moveStock(tx, orderId, "giveBack");
+    else await tx.order.updateMany({ where: { id: orderId, status: "CANCELLED" }, data: { status: "REFUNDED" } });
+  });
 }

@@ -7,7 +7,7 @@ import { HttpError } from "../lib/http.js";
 import { optionalCustomer } from "../lib/auth.js";
 import { productInclude, toPublicProduct, getSettings, PUBLIC_SETTING_KEYS, money } from "../lib/catalog.js";
 import { quoteCart, createOrder, markOrderPaid } from "../lib/orders.js";
-import { startPayment } from "../lib/payments.js";
+import { startPayment, syncOrderPayment } from "../lib/payments.js";
 import type { Prisma } from "../generated/prisma/client.js";
 import { cartItems, email, locale, optText, uaePhone, normalizeUaePhone } from "../lib/validation.js";
 
@@ -179,7 +179,12 @@ shop.get("/orders/track", async (req, res) => {
 
 // Confirmation juste après paiement (sans téléphone, limitée aux 2 dernières heures)
 shop.get("/orders/confirmation/:number", async (req, res) => {
-  const order = await prisma.order.findUnique({ where: { number: req.params.number }, include: { items: true } });
+  const find = () => prisma.order.findUnique({ where: { number: req.params.number }, include: { items: true } });
+  let order = await find();
+  if (order?.status === "NEW") {
+    await syncOrderPayment(order.id); // au cas où le webhook tarde
+    order = await find();
+  }
   if (!order || Date.now() - order.createdAt.getTime() > 2 * 3600_000) throw new HttpError(404, "Order not found");
   res.json(publicOrder(order));
 });

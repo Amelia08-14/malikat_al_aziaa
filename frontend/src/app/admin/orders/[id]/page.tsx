@@ -40,8 +40,8 @@ interface Order {
 
 const NEXT_STATUS: Record<string, string[]> = {
   NEW: ["CANCELLED"],
-  PAID: ["PREPARING", "SHIPPED", "CANCELLED"],
-  PREPARING: ["SHIPPED", "CANCELLED"],
+  PAID: ["PREPARING", "SHIPPED"],
+  PREPARING: ["SHIPPED"],
   SHIPPED: ["DELIVERED"],
   DELIVERED: [],
   CANCELLED: [],
@@ -76,7 +76,7 @@ export default function OrderDetail({ params }: { params: Promise<{ id: string }
   }
 
   const setStatus = (status: string) => {
-    if (status === "CANCELLED" && !confirm("Cancel this order? Stock will be put back. This does not refund the customer — use Refund for that.")) return;
+    if (status === "CANCELLED" && !confirm("Cancel this unpaid order? The customer will no longer be able to pay it.")) return;
     run(() => api<Order>(`/admin/orders/${id}/status`, { method: "PUT", json: { status, trackingNumber: tracking || null } }));
   };
 
@@ -87,7 +87,7 @@ export default function OrderDetail({ params }: { params: Promise<{ id: string }
 
   if (error) return <ErrorNote error={error} />;
   if (!o) return null;
-  const canRefund = ["PAID", "PREPARING", "SHIPPED", "DELIVERED"].includes(o.status) && o.payments.some((p) => p.status === "SUCCEEDED");
+  const canRefund = o.payments.some((p) => p.status === "SUCCEEDED");
 
   return (
     <>

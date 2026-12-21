@@ -12,6 +12,8 @@
     "db:seed": "tsx prisma/seed.ts",
     "check:sizes": "tsx scripts/check-size-parity.ts",
     "db:demo": "tsx prisma/demo.ts",
+    "stripe:setup": "tsx scripts/stripe-setup.ts",
+    "check:stripe": "tsx scripts/check-stripe-flow.ts",
     "images:cutouts": "tsx scripts/use-cutout-images.ts"
   },
   "private": true,

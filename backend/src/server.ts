@@ -5,8 +5,7 @@ import cookieParser from "cookie-parser";
 import { env } from "./env.js";
 import { prisma } from "./db.js";
 import { errorHandler } from "./lib/http.js";
-import { stripe } from "./lib/payments.js";
-import { markOrderPaid } from "./lib/orders.js";
+import { handleStripeEvent, stripe } from "./lib/payments.js";
 import { shop } from "./routes/shop.js";
 import { account } from "./routes/account.js";
 import { admin } from "./routes/admin.js";
@@ -30,20 +29,7 @@ app.post("/api/webhooks/stripe", express.raw({ type: "application/json" }), asyn
     res.status(400).send("Bad signature");
     return;
   }
-  if (event.type === "checkout.session.completed" || event.type === "checkout.session.async_payment_succeeded") {
-    const session = event.data.object;
-    if (session.payment_status === "paid") {
-      const payment = await prisma.payment.findUnique({ where: { stripeCheckoutSessionId: session.id } });
-      if (payment) {
-        await markOrderPaid(payment.orderId, {
-          id: payment.id,
-          stripePaymentIntentId: typeof session.payment_intent === "string" ? session.payment_intent : session.payment_intent?.id,
-        });
-      }
-    }
-  } else if (event.type === "checkout.session.expired" || event.type === "checkout.session.async_payment_failed") {
-    await prisma.payment.updateMany({ where: { stripeCheckoutSessionId: event.data.object.id, status: "PENDING" }, data: { status: "FAILED" } });
-  }
+  await handleStripeEvent(event); // en cas d'erreur : réponse 500, Stripe renvoie l'événement plus tard
   res.json({ received: true });
 });
 
@@ -69,6 +55,8 @@ app.use("/api", (_req, res) => {
   res.status(404).json({ error: "Not found" });
 });
 app.use(errorHandler);
+
+if (stripe && !env.STRIPE_WEBHOOK_SECRET) console.warn("STRIPE_WEBHOOK_SECRET manquant : lancer « npm run stripe:setup »");
 
 const server = app.listen(env.PORT, env.HOST, () => {
   console.log(`API prête sur http://localhost:${env.PORT} (paiement : ${env.PAYMENT_MODE})`);

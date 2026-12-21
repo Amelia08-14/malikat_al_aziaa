@@ -104,14 +104,9 @@ Contrôles :
 - `https://<domaine>/test` → boutique en arabe
 - `https://<domaine>/test/admin` → connexion avec ADMIN_EMAIL / ADMIN_PASSWORD
 
-## Stripe (quand le compte est validé)
+## Stripe
 
-1. Dans Stripe (mode test) : récupérer la clé `sk_test_…`.
-2. Webhook → `https://<domaine>/test/api/webhooks/stripe`, événements
-   `checkout.session.completed`, `checkout.session.async_payment_succeeded`,
-   `checkout.session.expired`, `checkout.session.async_payment_failed` → copier `whsec_…`.
-3. Mettre les deux dans `backend/.env`, puis `pm2 restart malikat-v2-api --update-env`.
-   La page de paiement simulé disparaît automatiquement.
+Documents à réunir, mode test et passage en réel : voir [STRIPE.md](STRIPE.md).
 
 ## Au lancement
 

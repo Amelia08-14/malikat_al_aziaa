@@ -8,8 +8,8 @@ import { hashPassword, verifyPassword, setSession, clearSession, requireAdmin } 
 import { saveProductImage, deleteProductImage } from "../lib/images.js";
 import { revalidateShop } from "../lib/revalidate.js";
 import { imageUrls, money, getSettings } from "../lib/catalog.js";
-import { restockIfNeeded } from "../lib/orders.js";
-import { stripe } from "../lib/payments.js";
+import { markOrderRefunded } from "../lib/orders.js";
+import { closePendingPayments, stripe } from "../lib/payments.js";
 import { ALL_SIZES } from "../lib/sizeCalc.js";
 import type { Prisma } from "../generated/prisma/client.js";
 
@@ -472,8 +472,8 @@ admin.put("/orders/:id/status", async (req, res) => {
   // Garder le même statut sert à mettre à jour le numéro de suivi.
   const ALLOWED: Record<string, string[]> = {
     NEW: ["CANCELLED"],
-    PAID: ["PAID", "PREPARING", "SHIPPED", "CANCELLED"],
-    PREPARING: ["PREPARING", "SHIPPED", "CANCELLED"],
+    PAID: ["PAID", "PREPARING", "SHIPPED"], // payée : on rembourse, on n'annule pas
+    PREPARING: ["PREPARING", "SHIPPED"],
     SHIPPED: ["SHIPPED", "DELIVERED"],
     DELIVERED: ["DELIVERED"],
     CANCELLED: [],
@@ -483,19 +483,20 @@ admin.put("/orders/:id/status", async (req, res) => {
     throw new HttpError(409, `An order that is ${order.status.toLowerCase()} cannot be marked ${body.status.toLowerCase()}`);
   }
 
-  await prisma.$transaction(async (tx) => {
-    if (body.status === "CANCELLED") await restockIfNeeded(tx, id);
-    await tx.order.update({
-      where: { id },
-      data: {
-        status: body.status,
-        trackingNumber: body.trackingNumber ?? order.trackingNumber,
-        ...(body.status === "SHIPPED" && !order.shippedAt ? { shippedAt: new Date() } : {}),
-        ...(body.status === "DELIVERED" && !order.deliveredAt ? { deliveredAt: new Date() } : {}),
-        ...(body.status === "CANCELLED" ? { cancelledAt: new Date() } : {}),
-      },
-    });
+  if (body.status === "CANCELLED") await closePendingPayments(id);
+  // Le statut lu plus haut fait partie de la condition : si un paiement vient
+  // d'arriver entre-temps, rien n'est écrasé.
+  const { count } = await prisma.order.updateMany({
+    where: { id, status: order.status },
+    data: {
+      status: body.status,
+      trackingNumber: body.trackingNumber ?? order.trackingNumber,
+      ...(body.status === "SHIPPED" && !order.shippedAt ? { shippedAt: new Date() } : {}),
+      ...(body.status === "DELIVERED" && !order.deliveredAt ? { deliveredAt: new Date() } : {}),
+      ...(body.status === "CANCELLED" ? { cancelledAt: new Date() } : {}),
+    },
   });
+  if (!count) throw new HttpError(409, "This order has just changed, please reload the page");
   revalidateShop();
   res.json(serializeOrder(await orderDetail(id)));
 });
@@ -511,19 +512,20 @@ admin.put("/orders/:id/note", async (req, res) => {
 admin.post("/orders/:id/refund", async (req, res) => {
   const id = intParam(req.params.id);
   const order = await orderDetail(id);
-  if (!["PAID", "PREPARING", "SHIPPED", "DELIVERED"].includes(order.status)) throw new HttpError(409, "Only paid orders can be refunded");
   const payment = order.payments.find((p) => p.status === "SUCCEEDED");
   if (!payment) throw new HttpError(409, "No successful payment found");
 
   if (payment.provider === "stripe") {
     if (!stripe || !payment.stripePaymentIntentId) throw new HttpError(500, "Stripe is not configured");
-    await stripe.refunds.create({ payment_intent: payment.stripePaymentIntentId });
+    try {
+      await stripe.refunds.create({ payment_intent: payment.stripePaymentIntentId });
+    } catch (e) {
+      // Déjà remboursé (double clic, ou fait dans Stripe) : on met juste la commande à jour
+      const { code, message } = e as { code?: string; message: string };
+      if (code !== "charge_already_refunded") throw new HttpError(502, `Stripe: ${message}`);
+    }
   }
-  await prisma.$transaction(async (tx) => {
-    await restockIfNeeded(tx, id);
-    await tx.payment.update({ where: { id: payment.id }, data: { status: "REFUNDED", refundedAmount: payment.amount ?? 0 } });
-    await tx.order.update({ where: { id }, data: { status: "REFUNDED" } });
-  });
+  await markOrderRefunded(id, payment.id);
   revalidateShop();
   res.json(serializeOrder(await orderDetail(id)));
 });
