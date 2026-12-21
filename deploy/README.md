@@ -5,7 +5,7 @@ Tout le reste du domaine continue d'être servi exactement comme aujourd'hui.
 
 | | Site actuel | Version de test V2 |
 |---|---|---|
-| Dossier | `/var/www/malikat-al-aziaa` | `/var/www/malikat-v2` |
+| Dossier | `/var/www/malikat_al_aziaa` | `/var/www/malikat-v2` |
 | PM2 | `malikat` (port 3000) | `malikat-v2-front` (3100) + `malikat-v2-api` (4100) |
 | URL | domaine principal | `https://<domaine>/test` (mot de passe + noindex) |
 
@@ -16,7 +16,7 @@ pm2 list
 ss -tlnp            # 3100 et 4100 doivent être libres, sinon changer les ports
 node -v             # Prisma 7 exige Node ≥ 20.19 (ou 22.12+)
 nginx -v && ls /etc/nginx/sites-enabled/ && cat /etc/nginx/sites-enabled/*
-mysql --version
+mariadb --version
 ```
 
 Le sous-dossier `/test` a besoin que le domaine soit servi par **Nginx** (en HTTPS).
@@ -24,11 +24,11 @@ Si le site actuel est encore servi directement sur `IP:3000`, il faut d'abord me
 Nginx devant lui (bloc `server` du domaine → `proxy_pass http://localhost:3000`) — c'est
 une étape à faire avec précaution, puisqu'elle touche le site en ligne.
 
-## 1. MySQL
+## 1. Base de données (MariaDB : Debian 13 ne fournit pas MySQL)
 
 ```bash
-apt-get install -y mysql-server      # si absent
-mysql -u root
+apt-get install -y mariadb-server rsync
+mariadb
 ```
 ```sql
 CREATE DATABASE malikat_v2 CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
@@ -40,7 +40,7 @@ FLUSH PRIVILEGES;
 ## 2. Dossiers et fichiers de configuration
 
 ```bash
-mkdir -p /var/www/malikat-v2/{frontend,backend,uploads}
+mkdir -p /var/www/malikat-v2/{frontend,frontend-src,backend,uploads}
 openssl rand -hex 32    # → SESSION_SECRET
 openssl rand -hex 24    # → REVALIDATE_SECRET (le même dans les deux fichiers)
 ```
@@ -92,7 +92,7 @@ ssh root@72.62.171.173 "cd /var/www/malikat-v2/backend && npm run db:seed"
 ```
 
 Le seed crée les 8 tableaux de tailles, la catégorie, les 13 produits **en brouillon
-à 0 AED** avec leurs photos (recadrées, sans logo), les 7 émirats (livraison 0 AED),
+à 0 AED** avec leurs photos (détourées, fond transparent), les 7 émirats (livraison 0 AED),
 les paramètres (WhatsApp, réseaux) et le compte admin. Il peut être relancé sans rien écraser.
 
 > `npm run db:demo` publie les produits avec des prix, du stock et des frais de

@@ -26,18 +26,13 @@
     "contact": "Contact"
   },
   "home": {
-    "heroEyebrow": "Malikat Al Azya",
     "heroTitle": "Confidence starts here",
     "heroText": "Shapewear that sculpts your silhouette and stays comfortable all day. Pick your style — we'll tell you your exact size.",
     "heroCta": "Shop now",
     "heroSecondary": "Find my size",
-    "featured": "Best sellers",
     "seeAll": "See all",
     "fitTitle": "The right size, first time",
     "fitText": "Enter your height and weight once and we'll show your recommended size on every product — calculated from each style's own size chart.",
-    "fitStep1": "Pick a product",
-    "fitStep2": "Enter height & weight",
-    "fitStep3": "Add to bag in your size",
     "trustDelivery": "UAE-wide delivery",
     "trustDeliveryText": "1 to 4 working days",
     "trustDiscreet": "Discreet packaging",
@@ -49,7 +44,13 @@
     "collection": "The collection",
     "collectionText": "Carefully chosen pieces that gently sculpt your silhouette and keep you confident under any outfit.",
     "promiseTitle": "Your privacy first",
-    "promiseText": "Every order arrives in a plain box with no name or image, and payment is 100% secure."
+    "promiseText": "Every order arrives in a plain box with no name or image, and payment is 100% secure.",
+    "fitCta": "See every style in my size",
+    "cm": "cm",
+    "kg": "kg",
+    "height": "Your height",
+    "weight": "Your weight",
+    "productsAlt": "Three shapewear styles from the Malikat Al Azya collection"
   },
   "shop": {
     "title": "Shop",

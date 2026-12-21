@@ -11,7 +11,11 @@ const basePath = process.env.NEXT_PUBLIC_BASE_PATH || undefined;
 const nextConfig: NextConfig = {
   basePath,
   reactCompiler: true,
-  output: "standalone", // build autonome pour le VPS
+  output: "standalone",
+  // Racine fixée : sinon un package-lock.json dans un dossier parent (cas du VPS)
+  // déplace le contenu de .next/standalone.
+  turbopack: { root: process.cwd() },
+  outputFileTracingRoot: process.cwd(), // build autonome pour le VPS
   async rewrites() {
     return [
       { source: "/api/:path((?!revalidate$).*)", destination: `${API_URL}/api/:path` },

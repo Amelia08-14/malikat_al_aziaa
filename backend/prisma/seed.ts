@@ -9,7 +9,6 @@ import { existsSync } from "node:fs";
 import { prisma } from "../src/db.js";
 import { hashPassword } from "../src/lib/auth.js";
 import { saveProductImage } from "../src/lib/images.js";
-import { croppedLegacyImage } from "./legacy-images.js";
 
 const dataDir = join(dirname(fileURLToPath(import.meta.url)), "seed-data");
 const load = (file: string) => JSON.parse(readFileSync(join(dataDir, file), "utf8"));
@@ -93,14 +92,14 @@ async function main() {
     await prisma.setting.upsert({ where: { key }, update: {}, create: { key, value } });
   }
 
-  // Photos actuelles (frontend/public/images_produit), recadrées sans logo → WebP, si le produit n'en a pas
-  const imagesDir = resolve(process.env.SEED_IMAGES_DIR ?? "../frontend/public/images_produit");
+  // Photos détourées (fond transparent) de seed-data/cutouts, si le produit n'en a pas
+  const imagesDir = resolve("prisma/seed-data/cutouts");
   let imported = 0;
   for (const p of products) {
-    const file = join(imagesDir, `${p.code}.png`);
+    const file = join(imagesDir, `${p.code}.webp`);
     const product = await prisma.product.findUniqueOrThrow({ where: { code: p.code }, include: { _count: { select: { images: true } } } });
     if (product._count.images || !existsSync(file)) continue;
-    const saved = await saveProductImage(await croppedLegacyImage(file, p.code), p.code.toLowerCase());
+    const saved = await saveProductImage(file, p.code.toLowerCase());
     await prisma.productImage.create({ data: { productId: product.id, path: saved.path, width: saved.width, height: saved.height } });
     imported++;
   }

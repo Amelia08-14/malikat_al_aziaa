@@ -1,7 +1,6 @@
 // PM2 — V2 en preview sur le VPS. Ne touche pas à l'app « malikat » (site actuel).
-// ⚠️ Ports à confirmer sur le VPS avant le premier déploiement : `ss -tlnp`
-//    (3000 est pris par le site actuel). S'ils changent, mettre à jour aussi
-//    deploy/nginx/preview.malikatalazya.com.conf et backend/.env (PORT).
+// Ports libres vérifiés sur le VPS (3000 = site actuel). S'ils changent, mettre à
+// jour aussi deploy/nginx/malikat-test.locations.conf et backend/.env (PORT).
 const fs = require("node:fs");
 
 const ROOT = "/var/www/malikat-v2";

@@ -12,7 +12,7 @@
     "db:seed": "tsx prisma/seed.ts",
     "check:sizes": "tsx scripts/check-size-parity.ts",
     "db:demo": "tsx prisma/demo.ts",
-    "images:recrop": "tsx scripts/recrop-legacy-images.ts"
+    "images:cutouts": "tsx scripts/use-cutout-images.ts"
   },
   "private": true,
   "type": "module",

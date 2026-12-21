@@ -70,7 +70,7 @@ app.use("/api", (_req, res) => {
 });
 app.use(errorHandler);
 
-const server = app.listen(env.PORT, () => {
+const server = app.listen(env.PORT, env.HOST, () => {
   console.log(`API prête sur http://localhost:${env.PORT} (paiement : ${env.PAYMENT_MODE})`);
 });
 

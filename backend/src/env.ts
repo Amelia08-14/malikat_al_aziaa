@@ -14,6 +14,8 @@ export const env = {
   NODE_ENV: process.env.NODE_ENV ?? "development",
   isProd,
   PORT: Number(process.env.PORT ?? 4000),
+  // Jamais ouvert sur Internet : Nginx et Next.js passent par la boucle locale.
+  HOST: process.env.HOST ?? "127.0.0.1",
   DATABASE_URL: required("DATABASE_URL"),
   // Secret de signature des sessions (admin et clientes). Long et aléatoire.
   SESSION_SECRET: required("SESSION_SECRET"),
